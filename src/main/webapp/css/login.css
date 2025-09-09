@@ -1,0 +1,206 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #f5f5f5;
+}
+
+.login-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.login-btn:hover {
+    background-color: #0056b3;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* 错误通知条样式 */
+.error-notification {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    border-bottom: 2px solid #dc2626;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15);
+    z-index: 1000;
+    transform: translateY(-100%);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.error-notification.show {
+    transform: translateY(0);
+}
+
+.error-notification.hide {
+    transform: translateY(-100%);
+}
+
+.notification-content {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 12px;
+}
+
+.error-icon {
+    font-size: 20px;
+    animation: shake 0.5s ease-in-out;
+    flex-shrink: 0;
+}
+
+.error-message {
+    color: #721c24;
+    font-size: 14px;
+    font-weight: 500;
+    flex: 1;
+    margin: 0;
+}
+
+.notification-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.progress-bar {
+    width: 60px;
+    height: 3px;
+    background: rgba(220, 38, 38, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #dc2626;
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+.countdown-text {
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 18px;
+    text-align: center;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #dc2626;
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    opacity: 0.7;
+}
+
+.close-btn:hover {
+    opacity: 1;
+    background: rgba(220, 38, 38, 0.1);
+    transform: scale(1.1);
+}
+
+/* 为登录容器添加顶部边距，避免被通知条遮挡 */
+body.notification-active .login-container {
+    margin-top: 60px;
+    transition: margin-top 0.3s ease;
+}
+
+/* 动画效果 */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+    .notification-content {
+        padding: 10px 16px;
+        gap: 8px;
+    }
+
+    .error-icon {
+        font-size: 18px;
+    }
+
+    .error-message {
+        font-size: 13px;
+    }
+
+    .progress-bar {
+        width: 40px;
+    }
+
+    .countdown-text {
+        font-size: 11px;
+        min-width: 16px;
+    }
+
+    .close-btn {
+        font-size: 16px;
+        width: 20px;
+        height: 20px;
+    }
+}
