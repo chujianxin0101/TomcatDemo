@@ -11,10 +11,14 @@
 <%
     // 检查用户是否已登录
     String username = (String) session.getAttribute("username");
+    String nickname = (String) session.getAttribute("nickname");
     if (username == null) {
         response.sendRedirect("login.jsp");
         return;
     }
+
+    // 如果没有昵称，使用用户名
+    String displayName = (nickname != null && !nickname.trim().isEmpty()) ? nickname : username;
     
     // 获取会话留言列表（从session scope中获取，每个用户独立）
     List<Map<String, Object>> sessionMessages = (List<Map<String, Object>>) session.getAttribute("sessionMessages");
@@ -26,7 +30,7 @@
     // 获取永久留言列表（从数据库中获取）
     List<Map<String, Object>> permanentMessages = new ArrayList<Map<String, Object>>();
     try {
-        permanentMessages = main.com.demo.MessageServlet.getPermanentMessages();
+        permanentMessages = com.tomcatdemo.servlet.MessageServlet.getPermanentMessages();
     } catch (Exception e) {
         System.err.println("获取永久留言失败: " + e.getMessage());
     }
@@ -60,7 +64,7 @@
             } else {
                 // 会话留言：保存到 application scope
                 Map<String, Object> message = new HashMap<String, Object>();
-                message.put("author", username);
+                message.put("author", displayName);
                 message.put("content", content.trim());
                 message.put("time", new Date());
                 message.put("type", "session");
@@ -92,8 +96,7 @@
         <div class="header">
             <h1>💬 留言板</h1>
             <div class="user-info">
-                <span class="welcome-text">欢迎您，<strong><%= username %></strong>！</span>
-                <a href="session-demo.jsp" class="logout-btn" style="margin-right: 10px;">会话信息</a>
+                <span class="welcome-text">欢迎您，<strong><%= displayName %></strong>！</span>
                 <a href="logout.jsp" class="logout-btn">退出登录</a>
             </div>
         </div>

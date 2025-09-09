@@ -42,7 +42,7 @@ INSERT INTO `messages` (`author`, `content`, `message_type`, `create_time`) VALU
 CREATE TABLE IF NOT EXISTS `users` (
   `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '用户ID',
   `username` varchar(50) NOT NULL COMMENT '用户名',
-  `password` varchar(255) NOT NULL COMMENT '密码（建议使用加密存储）',
+  `password` varchar(255) NOT NULL COMMENT '密码（SHA-256加密存储）',
   `email` varchar(100) DEFAULT NULL COMMENT '邮箱',
   `nickname` varchar(100) DEFAULT NULL COMMENT '昵称',
   `avatar` varchar(255) DEFAULT NULL COMMENT '头像URL',
@@ -51,13 +51,14 @@ CREATE TABLE IF NOT EXISTS `users` (
   `status` tinyint(1) NOT NULL DEFAULT 1 COMMENT '状态：1=正常，0=禁用',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_username` (`username`),
-  KEY `idx_email` (`email`),
-  KEY `idx_status` (`status`)
+  UNIQUE KEY `uk_email` (`email`),
+  KEY `idx_status` (`status`),
+  KEY `idx_create_time` (`create_time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户表';
 
--- 插入默认管理员用户
+-- 插入默认管理员用户（密码：123456，已使用SHA-256加密）
 INSERT INTO `users` (`username`, `password`, `nickname`, `create_time`) VALUES
-('admin', '123456', '管理员', NOW());
+('admin', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', '管理员', NOW());
 
 -- =============================================
 -- 创建留言统计视图（可选）

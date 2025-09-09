@@ -43,7 +43,10 @@
             <button type="submit" class="login-btn">Login</button>
         </form>
         
-        <a href="index.jsp" class="back-link">← Back to Home</a>
+        <div class="register-links">
+            <a href="register.jsp" class="back-link">还没有账号？立即注册</a>
+            <a href="index.jsp" class="back-link">← 返回首页</a>
+        </div>
     </div>
 
     <!-- JavaScript for notification -->
